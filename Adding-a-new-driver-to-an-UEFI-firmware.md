@@ -19,7 +19,7 @@ Simply extract this file somewhere as `efi64.rom`.
   * If you want to issue the commands manually, and after having generated __your own GUID__, you can go with something like:
   ```
 GenSec -o pe32.sec ntfs_x64.efi -S EFI_SECTION_PE32
-GenSec -o name.sec -S EFI_SECTION_USER_INTERFACE -n "NTFS"
+GenSec -o name.sec -S EFI_SECTION_USER_INTERFACE -n "Ntfs"
 GenSec -o ver.sec -S EFI_SECTION_VERSION -n "1.0"
 GenFfs -g "98BD8DFF-C8F9-47E3-8488-8169D61357E5" -o ntfs_x64.ffs -i pe32.sec -i name.sec -i ver.sec -t EFI_FV_FILETYPE_DRIVER
   ```
@@ -31,3 +31,6 @@ GenMod ntfs_x64.efi
 
 # Adding the module to your firmware
 
+1. Download the latest version of UBU (UEFI BIOS Updater) [here](https://cloud.mail.ru/public/9SSs/YJbsWyC2V) (or any UEFI BIOS editor you prefer). In case you use UBU, you should download the `.rar` file
+2. Launch the BIOS editing application (`UEFITool.exe` in the case of UBU) and open the `efi64.rom` file you previously extracted
+3. Locate the `Fat` module in the firmware. In the case of the current VMWare application, it should be under `UEFI Image` &rarr; `8C8CE578-8A3D-4F1C-9935-896185C32DD3` &rarr; `20BC8AC9-94D1-4208-AB28-5D673FD73486` &rarr; `EE4E5898-3914-4259-9D6E-DC7BD79403CF` &rarr; `Volume Image Section` &rarr; `8C8CE578-8A3D-4F1C-9935-896185C32DD3`, with GUID `961578FE-B6B7-44C3-AF35-6BC705CD2B1F`
