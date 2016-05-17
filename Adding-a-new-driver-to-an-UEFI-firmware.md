@@ -41,9 +41,11 @@ GenMod ntfs_x64.efi
 
 1. Create a new Virtual Machine, or locate an existing one
 2. Copy `efi64_ntfs.rom` in your Virtual Machine directory
-3. Edit the `.vmx` so that it contains:  
+3. Edit the `.vmx` so that it contains the lines:
   ```
 firmware = "efi"
+  ```
+  ``` 
 efi64.filename = "efi64_ntfs.rom"
   ```
 4. Run the VM and launch the embedded EFI Shell. You should now be able to browse NTFS volumes from the shell.
