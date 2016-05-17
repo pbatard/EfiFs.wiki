@@ -22,11 +22,11 @@ GenSec -o pe32.sec ntfs_x64.efi -S EFI_SECTION_PE32
 GenSec -o name.sec -S EFI_SECTION_USER_INTERFACE -n "Ntfs"
 GenSec -o ver.sec -S EFI_SECTION_VERSION -n "1.0"
 GenFfs -g "98BD8DFF-C8F9-47E3-8488-8169D61357E5" -o ntfs_x64.ffs -i pe32.sec -i name.sec -i ver.sec -t EFI_FV_FILETYPE_DRIVER
-  ```
+```
   * Or, more simply, you can just run the __convenient__ `GenMod` script provided (that will create a new GUID for you if you don't pass one as parameter), with:
   ```
 GenMod ntfs_x64.efi
-  ```
+```
   Either of these should result in a new `ntfs_x64.ffs` module having been created in your directory. This is a module that you can now import in your UEFI firmware.
 
 # Adding the module to your firmware
@@ -42,8 +42,8 @@ GenMod ntfs_x64.efi
 1. Create a new Virtual Machine, or locate an existing one
 2. Copy `efi64_ntfs.rom` in your Virtual Machine directory
 3. Edit the `.vmx` so that it contains:
-  ```
+```
 firmware = "efi"
 efi64.filename = "efi64_ntfs.rom"
-  ```
+```
 4. Run the VM and launch the embedded EFI Shell. You should now be able to browse NTFS volumes from the shell.
