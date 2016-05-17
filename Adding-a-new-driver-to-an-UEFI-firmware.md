@@ -44,7 +44,7 @@ GenMod ntfs_x64.efi
 3. Edit the `.vmx` so that it contains the lines:  
   ```
 firmware = "efi"
-  ```
+  ```<br/>
   ```
 efi64.filename = "efi64_ntfs.rom"
   ```
