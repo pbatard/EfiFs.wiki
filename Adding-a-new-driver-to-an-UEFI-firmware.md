@@ -41,7 +41,7 @@ GenMod ntfs_x64.efi
 
 1. Create a new Virtual Machine, or locate an existing one
 2. Copy `efi64_ntfs.rom` in your Virtual Machine directory
-3. Edit the `.vmx` so that it contains the lines:
+3. Edit the `.vmx` so that it contains the lines:<br/>
   ```
 firmware = "efi"
 efi64.filename = "efi64_ntfs.rom"
