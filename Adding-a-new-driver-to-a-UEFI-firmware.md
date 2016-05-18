@@ -8,7 +8,7 @@ As detailed in [this blog post](http://pete.akeo.ie/2011/06/extracting-and-using
 
 There, in `.rsrc\1042\BINRES` you will find two 2MB binary resources, the second of which being the X64 UEFI firmware that is of interest to us:
 
-TODO: img1.png
+![VMWare UEFI firmware extraction](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image1.png)
 
 Simply extract this file somewhere as `efi64.rom`.
 
