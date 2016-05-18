@@ -21,7 +21,7 @@ GenFfs -g "4319CBBA-0980-4245-B511-D1CEFC1FFBEA" -o ntfs_x64.ffs -i pe32.sec -i 
 
   Either of these should result in a new `ntfs_x64.ffs` module having been created in your directory. This `.ffs` is a module that you are now able to import in your UEFI firmware.
 
-# Extracting the VMWare 64-bit UEFI firmware
+# Extracting the VMWare UEFI firmware
 
 As detailed in [this blog post](http://pete.akeo.ie/2011/06/extracting-and-using-modified-vmware.html), if you have VMWare Player 64-bit installed, you should first navigate to `C:\Program Files (x86)\VMware\VMware Workstation\x64` and open `vmware-vmx.exe` in [7-zip](http://7-zip.org/).
 
@@ -31,7 +31,7 @@ There, in `.rsrc\1042\BINRES` you will find two 2MB binary resources, the second
 
 Simply extract this file somewhere as `efi64.rom`.
 
-# Adding the module to your firmware
+# Adding the module to the firmware
 
 1. Download the latest version of UBU (UEFI BIOS Updater) from [here](https://cloud.mail.ru/public/9SSs/YJbsWyC2V) (or any UEFI BIOS editor you prefer). In case you use UBU, you should download the `.rar` file
 2. Launch the BIOS editing application (`UEFITool.exe` in the case of UBU) and open the `efi64.rom` file you previously extracted.
@@ -44,7 +44,7 @@ Simply extract this file somewhere as `efi64.rom`.
 
 5. Save the firmware back (_File_ &rarr; _Save Image File_) as `efi64_ntfs.rom`.
 
-# Running the modified firmware in VMWare Player
+# Testing the modified firmware in VMWare Player
 
 1. Create a new Virtual Machine, or locate an existing one
 2. Copy `efi64_ntfs.rom` in your Virtual Machine directory
