@@ -20,6 +20,7 @@ Simply extract this file somewhere as `efi64.rom`.
   ```
 GenMod ntfs_x64.efi
   ```
+  ![GenMod output](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image2.png)
   * __Or__, if you want to issue the commands manually, and after having generated __your own GUID__, issue something like:
   ```
 GenSec -o pe32.sec ntfs_x64.efi -S EFI_SECTION_PE32
