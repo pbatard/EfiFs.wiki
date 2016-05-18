@@ -63,7 +63,7 @@ efi64.filename = "efi64_ntfs.rom"
 
   ![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image6.png)
 
-  And if you issue `map` and navigate to a volume, you should find that you can access NTFS content.
+  And if you issue `map` and navigate to a volume, you should find that you can access NTFS content:
 
   ![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image7.png)
 
