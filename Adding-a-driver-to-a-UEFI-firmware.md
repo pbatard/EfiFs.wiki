@@ -2,16 +2,6 @@ The content of this page describes how you an add a new file system EFI driver, 
 
 For this example, we'll be using the NTFS x64 EFI driver `ntfs_x64.efi` along VMWare's x64 UEFI firmware, which we'll then run with VMWare Player in 64-bit mode on Windows.
 
-# Extracting the VMWare 64-bit UEFI firmware
-
-As detailed in [this blog post](http://pete.akeo.ie/2011/06/extracting-and-using-modified-vmware.html), if you have VMWare Player 64-bit installed, you should first navigate to `C:\Program Files (x86)\VMware\VMware Workstation\x64` and open `vmware-vmx.exe` in [7-zip](http://7-zip.org/).
-
-There, in `.rsrc\1042\BINRES` you will find two 2MB binary resources, the second of which being the X64 UEFI firmware that is of interest to us:
-
-![VMWare UEFI firmware extraction](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image1.png)
-
-Simply extract this file somewhere as `efi64.rom`.
-
 # Creating the UEFI firmware module
 
 1. Download and extract the [latest `.7z` release](https://github.com/pbatard/ffs/releases) of [FFS](https://github.com/pbatard/ffs), which is a convenient repackaging of the EDK2's `GenSec` and `GenFfs` base tools.
@@ -30,6 +20,16 @@ GenFfs -g "4319CBBA-0980-4245-B511-D1CEFC1FFBEA" -o ntfs_x64.ffs -i pe32.sec -i 
 ```
 
   Either of these should result in a new `ntfs_x64.ffs` module having been created in your directory. This `.ffs` is a module that you are now able to import in your UEFI firmware.
+
+# Extracting the VMWare 64-bit UEFI firmware
+
+As detailed in [this blog post](http://pete.akeo.ie/2011/06/extracting-and-using-modified-vmware.html), if you have VMWare Player 64-bit installed, you should first navigate to `C:\Program Files (x86)\VMware\VMware Workstation\x64` and open `vmware-vmx.exe` in [7-zip](http://7-zip.org/).
+
+There, in `.rsrc\1042\BINRES` you will find two 2MB binary resources, the second of which being the X64 UEFI firmware that is of interest to us:
+
+![VMWare UEFI firmware extraction](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image1.png)
+
+Simply extract this file somewhere as `efi64.rom`.
 
 # Adding the module to your firmware
 
