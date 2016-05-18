@@ -15,7 +15,7 @@ GenMod ntfs_x64.efi
   ```
 GenSec -o pe32.sec ntfs_x64.efi -S EFI_SECTION_PE32
 GenSec -o name.sec -S EFI_SECTION_USER_INTERFACE -n "Ntfs"
-GenSec -o ver.sec -S EFI_SECTION_VERSION -n "1.0"
+GenSec -o ver.sec -S EFI_SECTION_VERSION -n "0.9"
 GenFfs -g "4319CBBA-0980-4245-B511-D1CEFC1FFBEA" -o ntfs_x64.ffs -i pe32.sec -i name.sec -i ver.sec -t EFI_FV_FILETYPE_DRIVER
 ```
 
