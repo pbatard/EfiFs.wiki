@@ -21,6 +21,8 @@ GenFfs -g "4319CBBA-0980-4245-B511-D1CEFC1FFBEA" -o ntfs_x64.ffs -i pe32.sec -i 
 
   Either of these should result in a new `ntfs_x64.ffs` module having been created in your directory. This `.ffs` is a module that you are now able to import in your UEFI firmware.
 
+Note: If you want to know exactly how an ffs driver module is structure, please have a look at the readme from the [FFS project](https://github.com/pbatard/ffs).
+
 # Extracting the VMWare UEFI firmware
 
 As detailed in [this blog post](http://pete.akeo.ie/2011/06/extracting-and-using-modified-vmware.html), if you have VMWare Player 64-bit installed, you should first navigate to `C:\Program Files (x86)\VMware\VMware Workstation\x64` and open `vmware-vmx.exe` in [7-zip](http://7-zip.org/).
@@ -44,7 +46,7 @@ Simply extract this file somewhere as `efi64.rom`.
 
 5. Save the firmware back (_File_ &rarr; _Save Image File_) as `efi64_ntfs.rom`.
 
-# Testing the modified firmware in VMWare Player
+# Running the modified firmware in VMWare Player
 
 1. Create a new Virtual Machine, or locate an existing one
 2. Copy `efi64_ntfs.rom` in your Virtual Machine directory
