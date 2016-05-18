@@ -14,24 +14,25 @@ Simply extract this file somewhere as `efi64.rom`.
 
 # Creating the UEFI firmware module
 
-1. Download and extract the [latest `.7z` release of FFS](https://github.com/pbatard/ffs/releases) (which is a convenient archive of the EDK2's `GenSec` and `GenFfs` base tools, repackaged by yours truly).
-2. In the directory where you extracted the FFS files, also copy the `ntfs_x64.efi` binary (a version of which can be downloaded [here](http://efi.akeo.ie/downloads/efifs-0.9/x64/)).
-  * If you want to issue the commands manually, and after having generated __your own GUID__, you can go with something like:
+1. Download and extract the [latest `.7z` release](https://github.com/pbatard/ffs/releases) of [FFS](https://github.com/pbatard/ffs), which is a convenient repackaging of the EDK2's `GenSec` and `GenFfs` base tools.
+2. In the directory where you extracted the FFS files, also copy the `ntfs_x64.efi` binary (a version of which can be downloaded [here](http://efi.akeo.ie/downloads/efifs-0.9/x64/)) and then either.
+  * Call the `GenMod` script provided. This will take care of everything and create a new GUID for you if you don't pass one as parameter:
+  ```
+GenMod ntfs_x64.efi
+  ```
+  * __Or__, if you want to issue the commands manually, and after having generated __your own GUID__, issue something like:
   ```
 GenSec -o pe32.sec ntfs_x64.efi -S EFI_SECTION_PE32
 GenSec -o name.sec -S EFI_SECTION_USER_INTERFACE -n "Ntfs"
 GenSec -o ver.sec -S EFI_SECTION_VERSION -n "1.0"
 GenFfs -g "98BD8DFF-C8F9-47E3-8488-8169D61357E5" -o ntfs_x64.ffs -i pe32.sec -i name.sec -i ver.sec -t EFI_FV_FILETYPE_DRIVER
 ```
-  * Or, more simply, you can just run the __convenient__ `GenMod` script provided (that will create a new GUID for you if you don't pass one as parameter), with:
-  ```
-GenMod ntfs_x64.efi
-```
-  Either of these should result in a new `ntfs_x64.ffs` module having been created in your directory. This is a module that you can now import in your UEFI firmware.
+
+  Either of these should result in a new `ntfs_x64.ffs` module having been created in your directory. This `.ffs` is a module that you are now able to import in your UEFI firmware.
 
 # Adding the module to your firmware
 
-1. Download the latest version of UBU (UEFI BIOS Updater) [here](https://cloud.mail.ru/public/9SSs/YJbsWyC2V) (or any UEFI BIOS editor you prefer). In case you use UBU, you should download the `.rar` file
+1. Download the latest version of UBU (UEFI BIOS Updater) from [here](https://cloud.mail.ru/public/9SSs/YJbsWyC2V) (or any UEFI BIOS editor you prefer). In case you use UBU, you should download the `.rar` file
 2. Launch the BIOS editing application (`UEFITool.exe` in the case of UBU) and open the `efi64.rom` file you previously extracted.
 3. Locate the `Fat` module in the firmware. In the case of the current VMWare application, it should be under `UEFI Image` &rarr; `8C8CE578-8A3D-4F1C-9935-896185C32DD3` &rarr; `20BC8AC9-94D1-4208-AB28-5D673FD73486` &rarr; `EE4E5898-3914-4259-9D6E-DC7BD79403CF` &rarr; `Volume Image Section` &rarr; `8C8CE578-8A3D-4F1C-9935-896185C32DD3`, with GUID `961578FE-B6B7-44C3-AF35-6BC705CD2B1F`.
 4. Select _Insert After_ and select the `ntfs_x64.ffs` module we previously created.
@@ -48,4 +49,4 @@ firmware = "efi"
   ```
 efi64.filename = "efi64_ntfs.rom"
   ```
-4. Run the VM and launch the embedded EFI Shell. You should now be able to browse NTFS volumes from the shell.
+4. Run the VM (make sure it's running in 64-bit mode, else an unmodified 32-bit EFI firmware will be used!) and try to launch the embedded EFI Shell (by pressing `F2` or `Del` until you get into the BIOS). You should now be able to browse NTFS volumes from the shell.
