@@ -7,7 +7,7 @@ Note however that, if you are planning to modify an actual desktop UEFI firmware
 # Creating the UEFI firmware module
 
 1. Download and extract the [latest `.7z` release](https://github.com/pbatard/ffs/releases) of [FFS](https://github.com/pbatard/ffs), which is a convenient repackaging of the EDK2's `GenSec` and `GenFfs` base tools.
-2. In the directory where you extracted the FFS files, also copy the `ntfs_x64.efi` binary (a version of which can be downloaded [here](http://efi.akeo.ie/downloads/efifs-0.9/x64/)) and then either.
+2. In the directory where you extracted the FFS files, also copy the `ntfs_x64.efi` binary (a version of which can be downloaded [here](http://efi.akeo.ie/downloads/efifs-latest/x64/)) and then either.
   * Call the `GenMod` script provided. This will take care of everything and create a new GUID for you if you don't pass one as parameter:
   ```
 GenMod ntfs_x64.efi
@@ -17,7 +17,7 @@ GenMod ntfs_x64.efi
   ```
 GenSec -o pe32.sec ntfs_x64.efi -S EFI_SECTION_PE32
 GenSec -o name.sec -S EFI_SECTION_USER_INTERFACE -n "Ntfs"
-GenSec -o ver.sec -S EFI_SECTION_VERSION -n "0.9"
+GenSec -o ver.sec -S EFI_SECTION_VERSION -n "1.0"
 GenFfs -g "4319CBBA-0980-4245-B511-D1CEFC1FFBEA" -o ntfs_x64.ffs -i pe32.sec -i name.sec -i ver.sec -t EFI_FV_FILETYPE_DRIVER
 ```
 
