@@ -1,5 +1,7 @@
 The content of this page describes how you an add a new file system EFI driver, such as the ones produced by efifs, to an existing UEFI firmware image.
 
+This can be useful for instance if you want to add native NTFS support to an existing UEFI firmware, so that you can boot from NTFS removable media directly.
+
 For this example, we'll be using the NTFS x64 EFI driver `ntfs_x64.efi` along VMWare's x64 UEFI firmware, which we'll then run with VMWare Player in 64-bit mode on Windows.
 
 Note however that, if you are planning to modify an actual desktop UEFI firmware, it is likely that your firmware image is signed by the motherboard manufacturer, in which case you probably won't be able to reflash it. I also take NO RESPONSIBILITY for any damage resulting from trying to modify and reflash a modified UEFI firmware &mdash; USE THIS GUIDE AT YOUR OWN RISK!!
