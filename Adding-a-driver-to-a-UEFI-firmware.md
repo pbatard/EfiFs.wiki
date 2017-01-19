@@ -40,7 +40,7 @@ Simply extract this file somewhere as `efi64.rom`.
 # Adding the module to the firmware
 
 1. Download the latest version of LongSoft's UEFITool
- (UEFI BIOS Updater) from [here](https://github.com/LongSoft/UEFITool/releases/tag/A32) (or any UEFI BIOS editor you prefer).
+ (UEFI BIOS Updater) from [here](https://github.com/LongSoft/UEFITool/releases/tag/0.21.5) (or any UEFI BIOS editor you prefer).
 2. Launch the BIOS editing application and open the `efi64.rom` file you previously extracted.
 3. Locate the `Fat` module in the firmware. In the case of the current VMWare application, it should be under `UEFI Image` &rarr; `8C8CE578-8A3D-4F1C-9935-896185C32DD3` &rarr; `20BC8AC9-94D1-4208-AB28-5D673FD73486` &rarr; `EE4E5898-3914-4259-9D6E-DC7BD79403CF` &rarr; `Volume Image Section` &rarr; `8C8CE578-8A3D-4F1C-9935-896185C32DD3`, with GUID `961578FE-B6B7-44C3-AF35-6BC705CD2B1F`.
 
