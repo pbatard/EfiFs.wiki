@@ -58,20 +58,18 @@ Simply extract this file somewhere as `efi64.rom`.
 3. Edit the `.vmx` so that it contains the lines:  
   ```
 firmware = "efi"
-  ```<br/>
-  ```
 efi64.filename = "efi64_ntfs.rom"
   ```
 4. Run the VM (make sure it's running in 64-bit mode, else an unmodified 32-bit EFI firmware will be used!) and try to launch the embedded EFI Shell (by pressing `F2` or `Del` until you get into the BIOS):
 
-  ![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image5.png)
+![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image5.png)
 
-  If you issue `drivers` you should be able to see that the NTFS driver was natively loaded:
+If you issue `drivers` you should be able to see that the NTFS driver was natively loaded:
 
-  ![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image6.png)
+![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image6.png)
 
-  And if you issue `map` and navigate to a volume, you should find that you can access NTFS content:
+And if you issue `map` and navigate to a volume, you should find that you can access NTFS content:
 
-  ![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image7.png)
+![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image7.png)
 
-  ![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image8.png)
+![VMWare EFI Shell](https://raw.githubusercontent.com/wiki/pbatard/efifs/pics/Image8.png)
