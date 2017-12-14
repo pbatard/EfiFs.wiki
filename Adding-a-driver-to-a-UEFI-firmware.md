@@ -1,4 +1,4 @@
-The content of this page describes how you an add a new file system EFI driver, such as [the ones produced by efifs](http://efi.akeo.ie/downloads/efifs-latest/), to an existing UEFI firmware image.
+The content of this page describes how you an add a new file system EFI driver, such as [the ones produced by EfiFs](http://efi.akeo.ie/downloads/efifs-latest/), to an existing UEFI firmware image.
 
 This can be useful for instance if you want to add native NTFS support to an existing UEFI firmware, so that you can boot from NTFS removable media directly.
 
